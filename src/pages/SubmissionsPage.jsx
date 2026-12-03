@@ -7,6 +7,11 @@ export function BookingsPage() {
   const load = () => adminApi.getBookings().then((res) => setItems(res.bookings || []));
   useEffect(() => { load(); }, []);
 
+  const handleStatusChange = async (id, status) => {
+    await adminApi.updateBooking(id, { status });
+    load();
+  };
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-slate-900">Bronlar (Buyurtmalar)</h1>
@@ -17,7 +22,8 @@ export function BookingsPage() {
               <tr>
                 <th className="py-3.5 px-4">Mijoz</th>
                 <th className="py-3.5 px-4">Telefon</th>
-                <th className="py-3.5 px-4">Chipta soni</th>
+                <th className="py-3.5 px-4">Chipta</th>
+                <th className="py-3.5 px-4">Holat</th>
                 <th className="py-3.5 px-4">Sana</th>
                 <th className="py-3.5 px-4 text-right">Amal</th>
               </tr>
@@ -28,7 +34,24 @@ export function BookingsPage() {
                   <td className="py-3 px-4 font-medium text-slate-900">{item.fullName}</td>
                   <td className="py-3 px-4 text-slate-600">{item.phone}</td>
                   <td className="py-3 px-4 text-slate-600">{item.ticketCount}</td>
-                  <td className="py-3 px-4 text-slate-500">{new Date(item.createdAt).toLocaleString()}</td>
+                  <td className="py-3 px-4">
+                    <select
+                      value={item.status || "PENDING"}
+                      onChange={(e) => handleStatusChange(item.id, e.target.value)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer ${
+                        item.status === "CONFIRMED"
+                          ? "bg-emerald-50 text-[#0b5d46] border-emerald-200"
+                          : item.status === "CANCELLED"
+                          ? "bg-red-50 text-red-700 border-red-200"
+                          : "bg-amber-50 text-amber-800 border-amber-200"
+                      }`}
+                    >
+                      <option value="PENDING">Kutilmoqda</option>
+                      <option value="CONFIRMED">Tasdiqlandi</option>
+                      <option value="CANCELLED">Bekor qilindi</option>
+                    </select>
+                  </td>
+                  <td className="py-3 px-4 text-slate-500">{new Date(item.createdAt).toLocaleDateString()}</td>
                   <td className="py-3 px-4 text-right">
                     <button type="button" onClick={() => { if (confirm("O'chirilsinmi?")) adminApi.deleteBooking(item.id).then(load); }} className="p-2 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer">
                       <Trash2 className="h-4 w-4" />

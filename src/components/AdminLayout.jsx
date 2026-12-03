@@ -13,6 +13,7 @@ import {
   CalendarCheck,
   Mail,
   Briefcase,
+  Settings,
   LogOut,
   Menu,
   X,
@@ -33,6 +34,7 @@ const menuItems = [
   { to: "/bookings", label: "Bronlar", icon: CalendarCheck },
   { to: "/contacts", label: "Murojaatlar", icon: Mail },
   { to: "/vacancies", label: "Vakansiyalar", icon: Briefcase },
+  { to: "/settings", label: "Sozlamalar", icon: Settings },
 ];
 
 export function AdminLayout() {

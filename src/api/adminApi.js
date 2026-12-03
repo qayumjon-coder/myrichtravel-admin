@@ -123,7 +123,14 @@ export const adminApi = {
 
   // Submissions (Bookings, Contacts, Vacancies)
   getBookings: () => adminRequest("/bookings?limit=50"),
+  updateBooking: (id, payload) =>
+    adminRequest(`/bookings/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
   deleteBooking: (id) => adminRequest(`/bookings/${id}`, { method: "DELETE" }),
+
+  // Site Settings
+  getSettings: () => adminRequest("/settings"),
+  updateSettings: (payload) =>
+    adminRequest("/settings", { method: "PUT", body: JSON.stringify(payload) }),
 
   getContacts: () => adminRequest("/contacts?limit=50"),
   deleteContact: (id) => adminRequest(`/contacts/${id}`, { method: "DELETE" }),

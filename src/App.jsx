@@ -12,6 +12,7 @@ import { TestimonialsPage } from "./pages/TestimonialsPage";
 import { NewsPage } from "./pages/NewsPage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { BookingsPage, ContactsPage, VacanciesPage } from "./pages/SubmissionsPage";
+import { SettingsPage } from "./pages/SettingsPage";
 
 function ProtectedRoute({ children }) {
   return getToken() ? children : <Navigate to="/login" replace />;
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="bookings" element={<BookingsPage />} />
           <Route path="contacts" element={<ContactsPage />} />
           <Route path="vacancies" element={<VacanciesPage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
